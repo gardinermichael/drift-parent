@@ -1726,10 +1726,9 @@ add_action('acf/init', function () {
         'fields'   => array(
             array(
                 'key'           => 'field_drift_further_reading_show_all_authors',
-                'label'         => 'Show all authors in Further Reading',
+                'label'         => 'Show all authors in Further Reading section',
                 'name'          => 'further_reading_show_all_authors',
                 'type'          => 'true_false',
-                'instructions'  => 'When this article appears in another article\'s Further Reading list, list every author (as on the Issues page) instead of only the first.',
                 'default_value' => 0,
                 'ui'            => 1,
             ),
