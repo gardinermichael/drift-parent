@@ -90,7 +90,7 @@ if ($type_of_titles == "Style 2") {
                 $articleDate = $date;
             }?>
                     <div class="postDate mobile_version">
-                        <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?>	<span>|</span></b>
+                        <b class="issue_title"><?php echo $issue_name; ?>	<span>|</span></b>
                         <?php echo $articleDate; wp_reset_postdata(); wp_reset_query(); ?>
                     </div>
 
@@ -121,12 +121,12 @@ if ($type_of_titles == "Style 2") {
                      } ?>
 <!-- COPIED fROM ABOVE-->
                 <div class="postDate desktop_version">
-                    <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?></b> |
+                    <b class="issue_title"><?php echo $issue_name; ?></b> |
                         <?php echo $articleDate; ?>
                 </div>
                 <?php if (!$has_image); { ?>
                     <div class="postDate mobile_version">
-                        <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?>	<span>|</span></b>
+                        <b class="issue_title"><?php echo $issue_name; ?>	<span>|</span></b>
                         <?php echo $articleDate; wp_reset_postdata(); wp_reset_query(); ?>
                     </div>
                 <?php
@@ -182,14 +182,14 @@ if ($type_of_titles == "Style 2") {
 
                 <?php if (!$has_image); { ?>
                     <div class="postDate mobile_version">
-                        <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?>	<span>|</span></b>
+                        <b class="issue_title"><?php echo $issue_name; ?>	<span>|</span></b>
                         <?php echo $articleDate; wp_reset_postdata(); wp_reset_query(); ?>
                     </div>
                 <?php
                 }?>
                 <div class="postDate desktop_version">
                     <b class="issue_title">
-                        <?php echo $issue_name.'&nbsp;'; ?>
+                        <?php echo $issue_name; ?>
                         </b>
                     <span class="single_article_pipe" style="color:#ccc;">|</span>
                     <?php echo $articleDate; ?>
@@ -408,18 +408,13 @@ $select_articles = get_post_meta($pageID, "select_issues", true);
 
 
          $post_authors = get_the_terms($articleID, 'authors');
-         $loopNum = 0;
-         foreach ($post_authors as $post_author) {
-             $loopNum++;
-             $author_id = $post_author->term_id;
-
-             $author_link = get_term_link($post_author);
-             $author_name = $post_author->name;
-             $author_description = $post_author->description;
-
-             if ($loopNum == 1) {
-                 $article_editor_name = $post_author->name;
-             }
+         if (is_array($post_authors) && !empty($post_authors)) {
+             $show_all_authors = function_exists('get_field')
+                 && (bool) get_field('further_reading_show_all_authors', $articleID);
+             $author_names = array_values(wp_list_pluck($post_authors, 'name'));
+             $article_editor_name = $show_all_authors
+                 ? implode(', ', $author_names)
+                 : $author_names[0];
          }
 
          $post_subsitle = get_post_meta($articleID, "post_subsitle", true);

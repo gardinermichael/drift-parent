@@ -1711,3 +1711,38 @@ add_action('set_object_terms', function ($object_id, $terms, $tt_ids, $taxonomy,
 
     drift_purge_urls($urls);
 }, 10, 6);
+
+/**
+ * Further Reading: per-article toggle to list every author instead of only the first.
+ */
+add_action('acf/init', function () {
+    if (!function_exists('acf_add_local_field_group')) {
+        return;
+    }
+
+    acf_add_local_field_group(array(
+        'key'      => 'group_drift_further_reading_display',
+        'title'    => 'Further Reading Display',
+        'fields'   => array(
+            array(
+                'key'           => 'field_drift_further_reading_show_all_authors',
+                'label'         => 'Show all authors in Further Reading section',
+                'name'          => 'further_reading_show_all_authors',
+                'type'          => 'true_false',
+                'default_value' => 0,
+                'ui'            => 1,
+            ),
+        ),
+        'location' => array(
+            array(
+                array(
+                    'param'    => 'post_type',
+                    'operator' => '==',
+                    'value'    => 'post',
+                ),
+            ),
+        ),
+        'position' => 'side',
+        'active'   => true,
+    ));
+});
