@@ -90,7 +90,7 @@ if ($type_of_titles == "Style 2") {
                 $articleDate = $date;
             }?>
                     <div class="postDate mobile_version">
-                        <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?>	<span>|</span></b>
+                        <b class="issue_title"><?php echo $issue_name; ?>	<span>|</span></b>
                         <?php echo $articleDate; wp_reset_postdata(); wp_reset_query(); ?>
                     </div>
 
@@ -121,12 +121,12 @@ if ($type_of_titles == "Style 2") {
                      } ?>
 <!-- COPIED fROM ABOVE-->
                 <div class="postDate desktop_version">
-                    <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?></b> |
+                    <b class="issue_title"><?php echo $issue_name; ?></b> |
                         <?php echo $articleDate; ?>
                 </div>
                 <?php if (!$has_image); { ?>
                     <div class="postDate mobile_version">
-                        <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?>	<span>|</span></b>
+                        <b class="issue_title"><?php echo $issue_name; ?>	<span>|</span></b>
                         <?php echo $articleDate; wp_reset_postdata(); wp_reset_query(); ?>
                     </div>
                 <?php
@@ -182,14 +182,14 @@ if ($type_of_titles == "Style 2") {
 
                 <?php if (!$has_image); { ?>
                     <div class="postDate mobile_version">
-                        <b class="issue_title"><?php echo $issue_name.'&nbsp;'; ?>	<span>|</span></b>
+                        <b class="issue_title"><?php echo $issue_name; ?>	<span>|</span></b>
                         <?php echo $articleDate; wp_reset_postdata(); wp_reset_query(); ?>
                     </div>
                 <?php
                 }?>
                 <div class="postDate desktop_version">
                     <b class="issue_title">
-                        <?php echo $issue_name.'&nbsp;'; ?>
+                        <?php echo $issue_name; ?>
                         </b>
                     <span class="single_article_pipe" style="color:#ccc;">|</span>
                     <?php echo $articleDate; ?>
