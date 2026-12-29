@@ -760,6 +760,8 @@ require get_parent_theme_file_path('/inc/customizer.php');
  */
 require get_parent_theme_file_path('/inc/icon-functions.php');
 
+require get_parent_theme_file_path('/inc/admin-cfs-loop-order.php');
+
 require_once get_template_directory() . '/redux/sample-config.php';
 require_once get_template_directory() . '/post_type.php';
 
